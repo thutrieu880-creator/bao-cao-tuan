@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f68"><title>Điều hành – Báo cáo công tác tuần</title>
+<style>
+:root{--navy:#123f68;--blue:#1769aa;--sky:#eaf4ff;--bg:#f2f6fb;--ink:#1c2d40;--muted:#718197;--line:#e1e9f2;--green:#16845b;--amber:#b86a13;--red:#bd4545}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+header{background:linear-gradient(125deg,#10385e,#176da8 68%,#3c91c4);color:#fff;padding:20px max(16px,calc((100% - 1120px)/2)) 24px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff25;border-radius:50%;right:-60px;top:-100px;box-shadow:0 0 0 28px #ffffff0d,0 0 0 58px #ffffff0a}
+.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}.brand-icon{width:46px;height:46px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:25px}
+.brand strong{font-size:15px;letter-spacing:.2px}.brand small{display:block;color:#d8eafa;font-size:12px;margin-top:2px}
+.hero{position:relative;z-index:1;margin-top:22px;display:flex;justify-content:space-between;align-items:end;gap:12px}.hero h1{font-size:25px;line-height:1.2;margin:0 0 6px}.hero p{margin:0;color:#d9ebf9;font-size:13px}.date-chip{background:#ffffff20;border:1px solid #ffffff35;border-radius:12px;padding:8px 11px;font-size:12px;white-space:nowrap}
+main{max-width:1120px;margin:0 auto;padding:18px 15px 30px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:3px 1px 13px}.tab{border:1px solid var(--line);background:#fff;color:#506176;border-radius:12px;padding:10px 14px;font:600 13px inherit;white-space:nowrap;cursor:pointer}.tab.active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 5px 12px #123f6825}
+.view{animation:fade .2s ease}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.hidden{display:none!important}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:15px;box-shadow:0 5px 18px #1a41620a}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.panel-head h2{font-size:18px;margin:0}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--blue);text-transform:uppercase}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:15px}
+.quick{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 12px;min-height:118px;text-align:left;cursor:pointer;box-shadow:0 4px 14px #1b3c5b08;transition:.15s}
+.quick:hover{transform:translateY(-2px);box-shadow:0 8px 20px #1b3c5b12}.quick .ico{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;font-size:20px;margin-bottom:10px}.quick b{display:block;font-size:13px}.quick small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.blue{background:#e8f3ff}.mint{background:#e7f7f1}.gold{background:#fff3df}.violet{background:#f1edff}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat b{display:block;font-size:26px;color:var(--navy);margin-top:6px}.stat .mini-ico{font-size:18px}
+.progress-wrap{background:#edf2f7;height:9px;border-radius:99px;overflow:hidden;margin:10px 0 5px}.progress{height:100%;width:0;background:linear-gradient(90deg,#1a79bd,#39b68a);border-radius:99px;transition:width .25s}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #d5e0eb;border-radius:11px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:#5a9acb;box-shadow:0 0 0 3px #dceeff}textarea{min-height:92px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.section-card{border:1px solid var(--line);border-radius:14px;padding:13px;margin:12px 0;background:#fff}.section-title{display:flex;align-items:center;gap:10px;margin-bottom:7px}.section-icon{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}.section-title b{font-size:14px}.section-title small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+button{border:0;border-radius:11px;padding:11px 15px;font:600 13px system-ui;cursor:pointer;transition:.15s}button:active{transform:scale(.98)}.primary{background:var(--blue);color:white}.secondary{background:#edf3f8;color:#28445f}.danger{background:#fff0ef;color:var(--red)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:700;background:#edf2f7;color:#5c6c7f}.pill.ok{background:#e6f6ee;color:#14734e}.pill.no{background:#fff2e5;color:#9a5715}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:480px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.notice{border-radius:13px;padding:12px 14px;background:#fff8e9;border:1px solid #f1e2bd;color:#77571d;font-size:12px}.muted{color:var(--muted);font-size:12px}
+.person-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.avatar{width:34px;height:34px;border-radius:50%;background:#e6f1fb;color:#1a6399;display:grid;place-items:center;font-weight:800;flex:none}
+footer{max-width:1120px;margin:auto;padding:0 15px 25px;color:var(--muted);font-size:11px}
+.status-ok{color:#14734e;font-weight:600}.status-err{color:#bd4545;font-weight:600}
+@media(max-width:720px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:22px}.date-chip{display:none}}
+@media(max-width:460px){header{padding:16px}.form-grid{grid-template-columns:1fr}.panel{padding:14px}.quick{min-height:110px}.quick-grid{gap:8px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="brand-icon">🛡️</div><div><strong>ĐIỀU HÀNH – BÁO CÁO CÔNG TÁC TUẦN</strong><small>HỆ THỐNG QUẢN LÝ BÁO CÁO NỘI BỘ (Firebase)</small></div></div>
+ <div class="hero"><div><h1>Xin chào, cán bộ! 👋</h1><p>Cập nhật kết quả công tác tuần – đồng bộ realtime giữa các thiết bị.</p></div><div class="date-chip" id="today"></div></div>
+</header>
+<main>
+<nav class="tabs">
+ <button class="tab active" data-tab="home">⌂ Trang chủ</button>
+ <button class="tab" data-tab="report">✎ Nhập báo cáo</button>
+ <button class="tab" data-tab="dashboard">▦ Quản trị</button>
+ <button class="tab" data-tab="archive">▤ Lưu trữ</button>
+ <button class="tab" data-tab="settings">⚙ Cán bộ</button>
+</nav>
+
+<section id="home" class="view">
+ <div class="quick-grid">
+  <button class="quick" data-go="report"><span class="ico blue">📝</span><b>Nhập báo cáo</b><small>Gửi kết quả công tác tuần</small></button>
+  <button class="quick" data-go="dashboard"><span class="ico mint">📊</span><b>Theo dõi tiến độ</b><small>Đã nộp và chưa nộp</small></button>
+  <button class="quick" data-go="archive"><span class="ico violet">🗂️</span><b>Tra cứu báo cáo</b><small>Xem lại dữ liệu đã lưu</small></button>
+  <button class="quick" data-go="settings"><span class="ico gold">👥</span><b>Danh sách cán bộ</b><small>Quản lý tên lựa chọn</small></button>
+ </div>
+ <div class="panel">
+  <div class="panel-head"><div><div class="eyebrow">Tổng quan kỳ báo cáo</div><h2 id="homeWeekTitle">Tiến độ báo cáo tuần</h2></div><span class="pill" id="homeBadge">Đang tải...</span></div>
+  <div class="stats">
+   <div class="stat"><div class="stat-top">Tổng cán bộ <span class="mini-ico">👥</span></div><b id="hTotal">0</b></div>
+   <div class="stat"><div class="stat-top">Đã gửi <span class="mini-ico">✅</span></div><b id="hDone">0</b></div>
+   <div class="stat"><div class="stat-top">Chưa gửi <span class="mini-ico">⏳</span></div><b id="hMissing">0</b></div>
+   <div class="stat"><div class="stat-top">Hoàn thành <span class="mini-ico">🎯</span></div><b id="hRate">0%</b></div>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="homeProgress"></div></div><div class="muted" id="progressText">Đang kết nối Firebase...</div>
+ </div>
+ <div class="panel"><div class="panel-head"><h2>🚀 Bắt đầu nhanh</h2><span class="eyebrow">3 bước đơn giản</span></div>
+  <div class="section-card"><div class="section-title"><span class="section-icon blue">1</span><div><b>Chọn họ tên cán bộ</b><small>Chọn đúng tên trong danh sách có sẵn.</small></div></div></div>
+  <div class="section-card"><div class="section-title"><span class="section-icon mint">2</span><div><b>Điền nội dung công tác</b><small>Cập nhật kết quả, hạn chế và nhiệm vụ tuần tới.</small></div></div></div>
+  <div class="section-card"><div class="section-title"><span class="section-icon violet">3</span><div><b>Lưu và kiểm tra trạng thái</b><small>Dữ liệu được lưu trên Firebase và đồng bộ realtime.</small></div></div></div>
+ </div>
+ <div class="notice">⚠️ Đã tích hợp Firebase. Vui lòng cấu hình Firebase config bên dưới trước khi dùng chính thức. Không nhập dữ liệu mật.</div>
+ <p id="fbStatus" class="muted">Trạng thái Firebase: chưa cấu hình</p>
+</section>
+
+<section id="report" class="view hidden">
+ <div class="panel">
+  <div class="panel-head"><div><div class="eyebrow">Biểu mẫu điện tử</div><h2>📝 Báo cáo công tác cá nhân</h2></div><span class="pill">4 nội dung</span></div>
+  <div class="form-grid"><div><label>👤 Họ và tên cán bộ</label><select id="staff"><option value="">— Chọn họ và tên —</option></select></div><div><label>📅 Kỳ báo cáo</label><select id="week"></select></div></div>
+  <div class="section-card"><div class="section-title"><span class="section-icon blue">📌</span><div><b>1. Kết quả công tác trong tuần</b><small>Nhiệm vụ đã thực hiện và kết quả đạt được</small></div></div><textarea id="result" placeholder="Ví dụ: Công tác quản lý cư trú, tuần tra, tuyên truyền..."></textarea></div>
+  <div class="section-card"><div class="section-title"><span class="section-icon gold">⚠️</span><div><b>2. Tồn tại, hạn chế và khó khăn</b><small>Việc chưa hoàn thành và nguyên nhân</small></div></div><textarea id="limits" placeholder="Nêu những khó khăn, vướng mắc..."></textarea></div>
+  <div class="section-card"><div class="section-title"><span class="section-icon mint">🎯</span><div><b>3. Phương hướng, nhiệm vụ tuần tới</b><small>Các nhiệm vụ trọng tâm cần triển khai</small></div></div><textarea id="next" placeholder="Nêu nhiệm vụ, chỉ tiêu..."></textarea></div>
+  <div class="section-card"><div class="section-title"><span class="section-icon violet">💡</span><div><b>4. Kiến nghị, đề xuất và nội dung khác</b><small>Thông tin bổ sung nếu có</small></div></div><textarea id="other" placeholder="Nhập kiến nghị, đề xuất..."></textarea></div>
+  <div class="actions"><button class="primary" id="save">✓ Lưu báo cáo</button><button class="secondary" id="clear">↺ Làm mới</button></div><p class="muted" id="formStatus">Chọn cán bộ và kỳ báo cáo để bắt đầu.</p>
+ </div>
+</section>
+
+<section id="dashboard" class="view hidden">
+ <div class="panel"><div class="panel-head"><div><div class="eyebrow">Dành cho lãnh đạo và cán bộ tổng hợp</div><h2>📊 Bảng điều hành tiến độ</h2></div></div>
+ <div class="form-grid"><div><label>Kỳ báo cáo</label><select id="dashWeek"></select></div><div><label>🔎 Tìm cán bộ</label><input id="filterStaff" placeholder="Nhập tên cần tìm..."></div></div>
+ <div class="stats" style="margin:14px 0"><div class="stat"><div class="stat-top">Tổng cán bộ</div><b id="total">0</b></div><div class="stat"><div class="stat-top">Đã nộp</div><b id="submitted">0</b></div><div class="stat"><div class="stat-top">Chưa nộp</div><b id="missing">0</b></div><div class="stat"><div class="stat-top">Tỷ lệ nộp</div><b id="rate">0%</b></div></div>
+ <div class="progress-wrap"><div class="progress" id="dashProgress"></div></div><p class="muted" id="dashProgressText"></p>
+ <div class="table-wrap"><table><thead><tr><th>Họ và tên</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="dashboardRows"></tbody></table></div>
+ <div class="actions"><button class="primary" id="exportCsv">⬇ Xuất Excel (CSV)</button><button class="secondary" id="exportWord">▤ Xuất Word</button></div></div>
+</section>
+<section id="archive" class="view hidden"><div class="panel"><div class="panel-head"><h2>🗂️ Kho báo cáo đã lưu</h2></div><div class="form-grid"><div><label>Lọc theo kỳ</label><select id="archiveWeek"></select></div><div><label>Tìm theo cán bộ</label><input id="archiveName" placeholder="Nhập họ tên..."></div></div><div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Kỳ báo cáo</th><th>Cán bộ</th><th>Cập nhật</th><th>Chi tiết</th></tr></thead><tbody id="archiveRows"></tbody></table></div></div></section>
+<section id="settings" class="view hidden"><div class="panel"><div class="panel-head"><h2>👥 Danh sách cán bộ</h2><span class="pill" id="staffCount">0 người</span></div><p class="muted">Danh sách cán bộ lưu trên Firebase. Mọi thiết bị sẽ thấy cùng danh sách.</p><label>Thêm cán bộ mới</label><div class="form-grid"><input id="newStaff" placeholder="Nhập họ và tên cán bộ"><button class="primary" id="addStaff">＋ Thêm cán bộ</button></div><div id="staffList" style="margin-top:12px"></div></div></section>
+</main>
+<footer>Phiên bản Firebase – đồng bộ realtime. Không nhập dữ liệu mật hoặc thông tin cá nhân nhạy cảm.</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+// Config của bạn
+const firebaseConfig = {
+  apiKey: "AIzaSyCdyAgFxXXGtvaRga4GpA51e81Q2Fp6QJ8",
+  authDomain: "bao-cao-cong-tac-tuan.firebaseapp.com",
+  projectId: "bao-cao-cong-tac-tuan",
+  storageBucket: "bao-cao-cong-tac-tuan.firebasestorage.app",
+  messagingSenderId: "559635481194",
+  appId: "1:559635481194:web:488340fde7876270a80013",
+  measurementId: "G-1HKCJKC8D5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+const defaultStaff = ['Nguyễn Văn A','Trần Văn B','Lê Văn C','Phạm Văn D','Hoàng Văn E'];
+const weeks = Array.from({length:53},(_,i)=>`Tuần ${i+1} · 2027`);
+
+let staff = [];
+let reports = [];
+
+$('today').textContent = new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function fillWeeks(){
+  ['week','dashWeek','archiveWeek'].forEach(id=>{
+    let s=$(id), old=s.value;
+    s.innerHTML='<option value="">Tất cả kỳ</option>'+weeks.map(w=>`<option>${w}</option>`).join('');
+    if(id==='week') s.value = weeks[Math.min(52,Math.floor((new Date()-new Date(new Date().getFullYear(),0,1))/604800000))];
+    else if(old) s.value = old;
+  });
+}
+
+function showTab(id){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==id));
+  if(id==='dashboard') renderDashboard();
+  if(id==='archive') renderArchive();
+  if(id==='home') renderHome();
+}
+
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showTab(b.dataset.go));
+
+function renderStaff(){
+  $('staff').innerHTML = '<option value="">— Chọn họ và tên —</option>' + staff.map(n=>`<option>${esc(n)}</option>`).join('');
+  $('staffCount').textContent = staff.length + ' người';
+  $('staffList').innerHTML = staff.map(n=>`
+    <div class="person-row">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="avatar">${esc((n.trim().split(/\\s+/).slice(-1)[0]||'?')[0])}</span>
+        <b>${esc(n)}</b>
+      </div>
+      <button class="danger" onclick="removeStaff('${n.replace(/'/g,"\\'")}')">Xóa</button>
+    </div>`).join('') || '<p class="muted">Chưa có cán bộ.</p>';
+}
+
+function renderAll() {
+  renderStaff();
+  renderDashboard();
+  renderArchive();
+  renderHome();
+  loadReport();
+}
+
+function key(n,w){return n+'|'+w}
+function current(){return reports.find(r=>key(r.name,r.week)===key($('staff').value,$('week').value))}
+
+function loadReport(){
+  let r = current();
+  ['result','limits','next','other'].forEach((id,i)=>$(id).value = r ? [r.result,r.limits,r.next,r.other][i] : '');
+  $('formStatus').textContent = r ? '✓ Đã có báo cáo kỳ này.' : 'Chưa có báo cáo cho cán bộ/kỳ đã chọn.';
+}
+
+function getCounts(list,w){
+  let done = new Set(reports.filter(r=>!w||r.week===w).map(r=>r.name));
+  return {total:list.length, done:list.filter(n=>done.has(n)).length};
+}
+
+function renderHome(){
+  let w = $('week').value || weeks[0];
+  let c = getCounts(staff, w);
+  let rate = c.total ? Math.round(c.done/c.total*100) : 0;
+  $('homeWeekTitle').textContent = w;
+  $('hTotal').textContent = c.total;
+  $('hDone').textContent = c.done;
+  $('hMissing').textContent = c.total - c.done;
+  $('hRate').textContent = rate + '%';
+  $('homeProgress').style.width = rate + '%';
+  $('progressText').textContent = `Đã hoàn thành ${c.done}/${c.total} báo cáo trong kỳ.`;
+  $('homeBadge').textContent = rate===100 ? 'Đã hoàn thành' : rate+'% hoàn thành';
+}
+
+function renderDashboard(){
+  let w = $('dashWeek').value;
+  let q = ($('filterStaff').value||'').toLowerCase();
+  let list = staff.filter(n=>n.toLowerCase().includes(q));
+  let c = getCounts(list, w);
+  let rate = c.total ? Math.round(c.done/c.total*100) : 0;
+  $('total').textContent = c.total;
+  $('submitted').textContent = c.done;
+  $('missing').textContent = c.total - c.done;
+  $('rate').textContent = rate + '%';
+  $('dashProgress').style.width = rate + '%';
+  $('dashProgressText').textContent = `Tiến độ: ${c.done}/${c.total} cán bộ đã gửi báo cáo.`;
+  $('dashboardRows').innerHTML = list.map(n=>{
+    let r = reports.find(x=>x.name===n && (!w||x.week===w));
+    return `<tr><td><b>${esc(n)}</b></td><td><span class="pill ${r?'ok':'no'}">${r?'● Đã nộp':'◷ Chưa nộp'}</span></td><td>${r?`<button class="secondary" onclick="viewReport('${encodeURIComponent(n)}','${encodeURIComponent(r.week)}')">Xem</button>`:'—'}</td></tr>`;
+  }).join('') || '<tr><td colspan="3">Không có dữ liệu.</td></tr>';
+}
+
+function renderArchive(){
+  let w = $('archiveWeek').value;
+  let q = ($('archiveName').value||'').toLowerCase();
+  let list = reports.filter(r=>(!w||r.week===w) && r.name.toLowerCase().includes(q))
+    .sort((a,b)=> (b.updated||'').localeCompare(a.updated||''));
+  $('archiveRows').innerHTML = list.map(r=>`
+    <tr><td>${esc(r.week)}</td><td>${esc(r.name)}</td><td>${esc(r.updated||'')}</td>
+    <td><button class="secondary" onclick="viewReport('${encodeURIComponent(r.name)}','${encodeURIComponent(r.week)}')">Xem</button></td></tr>
+  `).join('') || '<tr><td colspan="4">Chưa có báo cáo phù hợp.</td></tr>';
+}
+
+window.viewReport = (n,w) => {
+  let r = reports.find(x=>x.name===decodeURIComponent(n) && x.week===decodeURIComponent(w));
+  if(!r) return;
+  alert(`BÁO CÁO ${r.week}\\n${r.name}\\n\\n1. Kết quả:\\n${r.result}\\n\\n2. Tồn tại:\\n${r.limits}\\n\\n3. Tuần tới:\\n${r.next}\\n\\n4. Khác:\\n${r.other}`);
+};
+
+window.removeStaff = async (n) => {
+  if(!confirm('Xóa '+n+' khỏi danh sách?')) return;
+  await deleteDoc(doc(db, "staff", n));
+};
+
+$('staff').onchange = loadReport;
+$('week').onchange = loadReport;
+$('dashWeek').onchange = renderDashboard;
+$('filterStaff').oninput = renderDashboard;
+$('archiveWeek').onchange = renderArchive;
+$('archiveName').oninput = renderArchive;
+
+$('save').onclick = async () => {
+  let name = $('staff').value, week = $('week').value;
+  if(!name||!week){alert('Vui lòng chọn họ tên và kỳ báo cáo.');return}
+  let result = $('result').value.trim();
+  if(!result){alert('Vui lòng nhập kết quả công tác trong tuần.');return}
+
+  const data = {
+    name, week, result,
+    limits: $('limits').value.trim(),
+    next: $('next').value.trim(),
+    other: $('other').value.trim(),
+    updated: new Date().toLocaleString('vi-VN')
+  };
+  const docId = encodeURIComponent(key(name, week));
+  await setDoc(doc(db, "reports", docId), data);
+  $('formStatus').textContent = '✓ Đã lưu lúc ' + data.updated;
+};
+
+$('clear').onclick = () => {
+  ['result','limits','next','other'].forEach(id=>$(id).value='');
+  $('formStatus').textContent = 'Biểu mẫu đã được làm mới.';
+};
+
+$('addStaff').onclick = async () => {
+  let n = $('newStaff').value.trim();
+  if(!n) return;
+  if(staff.some(x=>x.toLowerCase()===n.toLowerCase())){alert('Tên này đã có.');return}
+  await setDoc(doc(db,"staff", n), {name: n});
+  $('newStaff').value = '';
+};
+
+function download(content,name,type){
+  let blob = new Blob([content],{type}), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  URL.revokeObjectURL(a.href);
+}
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+
+$('exportCsv').onclick = () => {
+  let w = $('dashWeek').value;
+  let rows = [['Kỳ báo cáo','Họ tên','Kết quả','Tồn tại','Nhiệm vụ tuần tới','Kiến nghị','Cập nhật'],
+    ...reports.filter(r=>!w||r.week===w).map(r=>[r.week,r.name,r.result,r.limits,r.next,r.other,r.updated])];
+  download('\\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\\r\\n'), 'bao-cao-tuan.csv', 'text/csv;charset=utf-8');
+};
+
+$('exportWord').onclick = () => {
+  let w = $('dashWeek').value;
+  let data = reports.filter(r=>!w||r.week===w);
+  let body = data.map(r=>`<h3>${esc(r.name)} – ${esc(r.week)}</h3>
+    <p><b>1. Kết quả:</b><br>${esc(r.result).replace(/\\n/g,'<br>')}</p>
+    <p><b>2. Tồn tại:</b><br>${esc(r.limits).replace(/\\n/g,'<br>')}</p>
+    <p><b>3. Nhiệm vụ tuần tới:</b><br>${esc(r.next).replace(/\\n/g,'<br>')}</p>
+    <p><b>4. Kiến nghị:</b><br>${esc(r.other).replace(/\\n/g,'<br>')}</p><hr>`).join('');
+  download(`<html><meta charset="utf-8"><h2>BÁO CÁO TỔNG HỢP CÔNG TÁC TUẦN</h2>${body}</html>`, 'tong-hop-bao-cao-tuan.doc', 'application/msword');
+};
+
+// Realtime listeners
+onSnapshot(collection(db, "staff"), snap => {
+  staff = snap.docs.map(d => d.data().name).sort((a,b)=>a.localeCompare(b,'vi'));
+  if (staff.length === 0) {
+    defaultStaff.forEach(name => setDoc(doc(db,"staff", name), {name}));
+  }
+  renderAll();
+});
+
+onSnapshot(collection(db, "reports"), snap => {
+  reports = snap.docs.map(d => ({id: d.id, ...d.data()}));
+  renderAll();
+});
+
+fillWeeks();
+$('fbStatus').innerHTML = '<span class="status-ok">✓ Đã kết nối Firebase</span>';
+</script>
+</body>
+</html>
